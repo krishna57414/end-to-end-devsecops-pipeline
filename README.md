@@ -70,3 +70,59 @@ and technical documentation.
 
 This is an independent engineering portfolio
 project using a simulated enterprise scenario.
+
+
+## Local Application Setup
+
+### Prerequisites
+
+- Python 3.12
+- Git
+
+### Installation
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Run the Application
+
+```bash
+python -m uvicorn app.main:app \
+  --host 127.0.0.1 --port 8000 --reload
+```
+
+### API Endpoints
+
+| Endpoint | Method | Description |
+|---|---|---|
+| / | GET | Service information |
+| /health | GET | Application liveness |
+| /ready | GET | Basic application readiness |
+| /version | GET | Application version |
+| /docs | GET | Interactive API documentation |
+| /openapi.json | GET | OpenAPI specification |
+
+### Environment Configuration
+
+| Variable | Default |
+|---|---|
+| APP_NAME | DevSecOps Demo API |
+| APP_VERSION | 0.1.0 |
+| APP_ENV | development |
+
+### Implementation Progress
+
+- [x] Development environment setup
+- [x] GitHub repository initialization
+- [x] FastAPI microservice implementation
+- [x] Manual API endpoint validation
+- [ ] Automated application testing
+- [ ] Docker containerization
+- [ ] CI/CD pipeline
+- [ ] Automated security scanning
+- [ ] Infrastructure as Code
+- [ ] Software supply chain security
+- [ ] Kubernetes deployment
