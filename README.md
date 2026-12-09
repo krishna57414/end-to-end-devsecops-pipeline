@@ -113,13 +113,71 @@ python -m uvicorn app.main:app \
 | APP_VERSION | 0.1.0 |
 | APP_ENV | development |
 
+
+## Automated Testing
+
+The application includes an automated test suite
+using Pytest and FastAPI TestClient.
+
+Tests execute directly against the ASGI application
+without requiring a running Uvicorn server.
+
+### Install Development Dependencies
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+### Run Automated Tests
+
+```bash
+python -m pytest
+```
+
+### Run Tests with Coverage
+
+```bash
+python -m pytest --cov=app
+```
+
+### Testing Scope
+
+- Application endpoint validation
+- Liveness and readiness checks
+- HTTP status code validation
+- Negative API testing
+- HTTP response content validation
+- Default application configuration
+- Environment variable overrides
+- Swagger and OpenAPI validation
+
+### Baseline Test Results
+
+| Metric | Result |
+|---|---|
+| Total tests | 11 |
+| Passed | 11 |
+| Failed | 0 |
+| Reported warnings | 0 |
+| Statement coverage | 100% |
+| Minimum coverage threshold | 90% |
+
+The coverage threshold is configured in
+pyproject.toml and enforced when coverage is
+measured.
+
+Production and development dependencies are
+maintained separately to minimize unnecessary
+packages in production environments.
+
+
 ### Implementation Progress
 
 - [x] Development environment setup
 - [x] GitHub repository initialization
 - [x] FastAPI microservice implementation
 - [x] Manual API endpoint validation
-- [ ] Automated application testing
+- [x] Automated application testing
 - [ ] Docker containerization
 - [ ] CI/CD pipeline
 - [ ] Automated security scanning
